@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EchoTerrain: explore your recorded sonar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EchoTerrain is a free, open-source Windows app for exploring, measuring and mapping recorded Humminbird HELIX sonar.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://echoterrain.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echoterrain.com/">
+<meta property="og:title" content="EchoTerrain">
+<meta property="og:description" content="A free, open-source Windows app for exploring, measuring and mapping recorded Humminbird HELIX sonar.">
+<meta property="og:image" content="https://echoterrain.com/img/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Fira;src:url(fonts/fira-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/fira-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:FiraX;src:url(fonts/fira-sans-extra-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--deep:#040f24;--water:#082c55;--foam:#f1f7fc;--mist:#b5cbe0;--amber:#ff9a1f;--echo:#5bd3ff;--line:#1f4570}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--deep);color:var(--foam);font:17px/1.6 Fira,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:FiraX,"Arial Narrow",sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,4.9vw,82px)}h2{font-size:clamp(36px,4vw,58px)}h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:600}
+p{margin:0;max-width:62ch}a{color:var(--echo);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}.lead{font-size:19px;color:var(--mist);margin-top:16px}
+.b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--amber)}
+.go{background:var(--amber);color:#1c0d00}.go:hover{background:#ffb14d;border-color:#ffb14d}.gh{color:var(--foam);border-color:#7fa8cf}.gh:hover{border-color:var(--foam)}
+:focus-visible{outline:3px solid var(--echo);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.pv{background:#fff3d6;color:#3a2300;font-size:15px;padding:8px 20px;text-align:center}.pv p{max-width:none}
+.hero{position:relative}.hero>img{width:100%;height:auto}
+nav{position:absolute;inset:0 0 auto;z-index:2;padding-top:18px}nav .w{display:flex;align-items:center;gap:26px}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}nav a:hover{text-decoration:underline}
+.mark{display:flex;align-items:center;gap:11px;margin-right:auto;font:700 29px/1 FiraX,sans-serif!important}.mark img{width:40px;height:40px}
+.say{position:absolute;left:max(20px,(100% - 1240px)/2);top:33.5%;width:min(46%,680px)}.say h1{font-size:clamp(40px,4.2vw,76px)}
+.say p{font-size:clamp(17px,1.45vw,21px);color:#dbe9f6;margin:14px 0 20px;max-width:min(38vw,26em)}.say .gh{background:#040f24cc}
+.more{padding:30px 0 0}.more p{font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:#dbe9f6;max-width:none}.more small{display:block;margin-top:14px;font-size:15px;color:var(--mist)}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:960px){.hero>img{height:min(78vw,520px);object-fit:cover;object-position:80% 0}.say{position:static;width:auto;padding:26px 20px 0}.say p{max-width:none}.more{padding-top:22px}nav a:not(.mark):not(.keep){display:none}}
+</style>
+<div class="pv"><p>Private preview. Downloads aren't available yet.</p></div>
+<header class="hero">
+<nav aria-label="Main"><div class="w"><a class="mark" href="#top"><img src="img/logo.svg" alt="">EchoTerrain</a><a href="#views">Sonar views</a><a href="#tools">Tools</a><a href="#works">Works with</a><a href="#help">Help out</a><a href="#questions">Questions</a><a class="keep" href="#download">Download</a></div></nav>
+<img id="top" src="img/hero.webp" width="2400" height="1330" alt="A bass boat at sunset. Below the waterline its sonar beam passes over fish, sunken trees, weeds and a glowing lake bottom.">
+<div class="say"><h1>Discover what you missed beneath the surface.</h1>
+<p>EchoTerrain transforms your recorded sonar data into an interactive environment for exploration and analysis.</p>
+<div class="act"><a class="b go" href="#download">Download for Windows</a><a class="b gh" href="#views">Try the sonar views</a></div></div>
+<div class="more"><div class="w"><p>Revisit your Humminbird HELIX recordings, examine 2D, Down Imaging, and Side Imaging sonar together, measure underwater features, and pinpoint discoveries on a map. Uncover details you missed on the water and turn every recording into a better understanding of the lakes you fish.</p><small>Free and open source. Version 0.9 beta is in private preview.</small></div></div>
+</header>
+
+<style>
+#views{padding:clamp(64px,8vw,120px) 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:30px 0 14px}
+.bar fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar legend{float:left;margin-right:6px;font-weight:600}
+.pal{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--foam);font:600 15px Fira,sans-serif;cursor:pointer}
+.pal i{width:34px;height:14px;border-radius:2px}.pal[aria-pressed=true]{border-color:var(--echo);background:#0b3462}
+.chk{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;font-size:16px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--amber)}
+.sim{margin-top:14px;max-width:none}
+.rig{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:10px;background:#000814;border:1px solid var(--line);border-radius:8px;padding:10px}
+.v{position:relative;margin:0;touch-action:pan-y}.v canvas{display:block;width:100%;height:100%;border-radius:3px;cursor:crosshair}
+.v figcaption{position:absolute;left:10px;top:8px;font-weight:600;font-size:15px;background:#000814cc;padding:2px 9px;border-radius:4px;pointer-events:none}
+.dn{aspect-ratio:1400/500}.si{grid-column:2;grid-row:1/3}.si canvas{position:absolute;inset:0}
+.read{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:12px;color:var(--mist);font-size:16px;font-variant-numeric:tabular-nums}.read b{color:var(--foam);font-weight:600}
+@media(max-width:700px){.rig{grid-template-columns:minmax(0,1fr)}.si{grid-column:1;grid-row:auto;aspect-ratio:4/5}.dn{aspect-ratio:1400/620}}
+</style>
+<main>
+<section id="views"><div class="w">
+<h2>Three sonar views. One complete picture.</h2>
+<p class="lead">Explore 2D, Down Imaging, and Side Imaging together in synchronized views. Move through your recording and see how underwater features appear across different sonar perspectives, helping you recognize structure and details that are easy to overlook on the water.</p>
+<p class="sim"><b>Try it:</b> move across any view and the other two follow. This is one minute of real sonar, recorded with a Humminbird HELIX. Look for the branches of submerged trees in all three.</p>
+<div class="bar"><fieldset id="pals"><legend>Colors</legend></fieldset><label class="chk"><input type="checkbox" id="line" checked>Detected bottom on 2D and Down Imaging</label><label class="chk"><input type="checkbox" id="rg" checked>Range gain on Side Imaging</label></div>
+<div class="rig" id="rig">
+<figure class="v dn"><canvas id="c2d" tabindex="0" role="img" aria-label="Recorded 2D sonar with submerged trees standing on an uneven bottom. Use the left and right arrow keys to move through time."></canvas><figcaption>2D sonar</figcaption></figure>
+<figure class="v dn"><canvas id="cdi" role="img" aria-label="Recorded Down Imaging of the same trees, with separate branches visible."></canvas><figcaption>Down Imaging</figcaption></figure>
+<figure class="v si"><canvas id="csi" role="img" aria-label="Recorded Side Imaging, port on the left and starboard on the right, with tree branches reaching into the water and shadows of fallen trees on the bottom."></canvas><figcaption>Side Imaging</figcaption></figure>
+</div>
+<div class="read"><span>Time <b id="rt"></b></span><span>Bottom <b id="rb"></b></span><span>Under the pointer <b id="ru"></b></span></div>
+</div></section>
+
+<style>
+#tools{background:var(--water);padding:clamp(64px,8vw,120px) 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}.pair .shot{margin-top:24px}.pair img{height:auto}.shot{margin:36px 0 0}.shot img{width:100%;border-radius:8px;border:1px solid #2c5b8c}.shot figcaption{font-size:15px;color:var(--mist);margin-top:10px}
+.trips{display:grid;grid-template-columns:1fr 1.25fr;gap:20px 72px;margin-top:64px;padding-top:44px;border-top:1px solid #2c5b8c}.trips h2{font-size:clamp(32px,3.2vw,46px)}.trips p{font-size:18px;color:#c9dbec}.trips p+p{margin-top:12px}@media(max-width:800px){.trips{grid-template-columns:minmax(0,1fr)}}
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px;margin:56px 0 0}.do dt{font-weight:600;font-size:20px;line-height:1.3}.do dd{margin:6px 0 0;color:#c9dbec}
+@media(max-width:900px){.do{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.do{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section id="tools"><div class="w">
+<h2>Powerful tools for exploring what's below.</h2>
+<p class="lead">Go beyond simply replaying sonar recordings. EchoTerrain provides tools to investigate underwater structure, measure features, organize discoveries, and connect sonar observations to real-world locations.</p>
+<figure class="shot"><img src="img/app.webp" width="2400" height="1520" loading="lazy" alt="The EchoTerrain window with submerged trees in 2D, Down Imaging and Side Imaging, the boat's track on an aerial map, and a timeline."><figcaption>Submerged trees in a real HELIX recording, with the boat's track on the map. Range gain is on for Side Imaging.</figcaption></figure>
+<div class="pair"><figure class="shot"><img src="img/bottom.webp" width="1348" height="720" loading="lazy" alt="Down Imaging of a bottom that drops from a bright, hard shelf to a softer flat, with two depth lines."><figcaption>The bottom EchoTerrain detected (orange) and the head unit's depth (dashed). The bottom changes from hard to soft as it drops.</figcaption></figure>
+<figure class="shot"><img src="img/measure.webp" width="1348" height="720" loading="lazy" alt="Side Imaging of the remains of a bridge, with the ruler laid along a dark shadow."><figcaption>Measuring a shadow beside the remains of a submerged bridge. Its length gives an estimated height of about 3 feet.</figcaption></figure></div>
+<dl class="do">
+<div><dt>Detect the Bottom</dt><dd>EchoTerrain traces the bottom from the recorded sonar data itself and shows where your head unit's depth reading disagrees.</dd></div>
+<div><dt>Measure Underwater Features</dt><dd>Measure the length of a log, the area of a weed bed, or the height of a stump from its shadow. Lengths come with an estimate of their accuracy.</dd></div>
+<div><dt>Pinpoint Your Discoveries</dt><dd>Click a brush pile off to the side, and the waypoint marks the brush rather than your boat. Export waypoints as GPX for your HELIX.</dd></div>
+<div><dt>Explore Your Data on a Map</dt><dd>Follow your track over aerial, topo, or street maps. USGS aerial and topo maps can be saved for use without internet.</dd></div>
+<div><dt>Enhance Sonar Detail</dt><dd>Range gain evens out Side Imaging that fades with distance, and a speckle filter reduces grain.</dd></div>
+<div><dt>Organize Your Findings</dt><dd>Mark recordings with bookmarks, shapes, and labels, then search, sort, and filter them across every trip in a project.</dd></div>
+</dl>
+<div class="trips"><h2>Your sonar history, ready to explore.</h2><div><p>Bring recordings from multiple trips together in one project. Navigate through hours of sonar data, revisit familiar locations, and build a growing collection of underwater observations.</p><p>Each recording is imported once. After that it opens ready to scroll, and your original files stay as they were.</p></div></div>
+</div></section>
+
+<style>
+#works{padding:clamp(64px,8vw,120px) 0}.two{display:grid;grid-template-columns:1.15fr 1fr;gap:56px 72px}
+.fit{list-style:none;margin:28px 0 0;padding:0}.fit li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}.fit li span{color:var(--mist);display:block;font-size:16px}.fit b{font-weight:600}
+.fit em{flex:none;font-style:normal;font-weight:600;white-space:nowrap;color:var(--mist)}.fit .y{color:var(--amber)}
+.need{margin:28px 0 0}.need div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.need dt{font-weight:600}.need dd{margin:0;color:var(--mist)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="works"><div class="w two">
+<div><h2>Works with your recordings</h2><ul class="fit">
+<li><div><b>Humminbird HELIX G4N</b><span>2D sonar, Down Imaging, and Side Imaging, including MEGA. Tested with CHIRP turned on. Uses the .DAT, .SON, and .IDX files from the SD card.</span></div><em class="y">Supported</em></li>
+<li><div><b>Other HELIX setups</b><span>Including 83 kHz recordings and recordings made with CHIRP turned off. These should open, but may show problems.</span></div><em>Limited testing</em></li>
+<li><div><b>Humminbird 797c2i</b><span>Tried with a few recordings. Other older models are untested.</span></div><em>Limited testing</em></li>
+<li><div><b>Lowrance</b><span>.sl2 and .sl3 files don't open yet. <a href="#help">Send a recording</a></span></div><em>Planned</em></li>
+<li><div><b>Garmin</b><span>.RSD files don't open yet. <a href="#help">Send a recording</a></span></div><em>Planned</em></li></ul></div>
+<div><h2>And your PC</h2><dl class="need">
+<div><dt>Windows</dt><dd>10 or 11, 64-bit. Also runs on Windows on ARM.</dd></div><div><dt>Processor</dt><dd>4 cores; 8 or more is better</dd></div><div><dt>Memory</dt><dd>8 GB; 16 GB is better</dd></div><div><dt>Graphics</dt><dd>No separate graphics card needed</dd></div><div><dt>Disk space</dt><dd>About 1.2 times the size of your recordings, plus 1 GB</dd></div></dl></div>
+</div></section>
+
+<style>
+#help{background:var(--water);padding:clamp(64px,8vw,120px) 0}#help h3{font-size:24px;margin:0 0 10px}#help .two{margin-top:44px;gap:44px 72px}
+#help ol{margin:0;padding-left:1.3em}#help li{margin:0 0 12px;padding-left:4px;max-width:60ch}#help li b{font-weight:600}
+.menus{margin:22px 0 0}.menus div{padding:12px 0;border-top:1px solid #2c5b8c}.menus dt{font-weight:600}.menus dd{margin:2px 0 0;color:#c9dbec}
+.form{background:#041d3b;border-radius:8px;padding:18px 20px}.form pre{margin:0 0 16px;white-space:pre-wrap;font:16px/1.75 Fira,"Segoe UI",sans-serif;color:#dbe9f6}.form button{font:600 16px Fira,sans-serif;background:none;cursor:pointer}
+.keep-safe{margin-top:44px;padding-top:30px;border-top:1px solid #2c5b8c;display:grid;grid-template-columns:1fr auto;gap:24px 56px;align-items:center}.keep-safe p{color:#c9dbec;max-width:70ch}
+@media(max-width:800px){.keep-safe{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="help"><div class="w">
+<h2>Help bring EchoTerrain to more sonar systems.</h2>
+<p class="lead">EchoTerrain is being developed with support for additional sonar recording formats in mind. Real-world recordings from Lowrance and Garmin users can help expand compatibility and improve testing.</p>
+<div class="two">
+<div><h3>Make a short recording</h3><ol>
+<li><b>Pick a place you don't mind sharing.</b> Sonar recordings contain your GPS position, so stay away from your best spots.</li>
+<li><b>Turn on every view you have:</b> 2D, down imaging, and side imaging.</li>
+<li><b>Record 3 to 5 minutes</b> to the memory card, at a steady idle in a fairly straight line.</li>
+<li><b>Pass something easy to recognize,</b> such as a drop-off, a dock or standing timber.</li>
+<li><b>Take a photo of the screen</b> while you record, with the depth and range showing.</li></ol>
+<dl class="menus">
+<div><dt>Lowrance</dt><dd>Log sonar from the sonar menu. Choose the .sl2 or .sl3 format, not .slg or .xtf, so the imaging views are included.</dd></div>
+<div><dt>Garmin</dt><dd>From a sonar view, choose Menu, Sonar Setup, Sonar Recording, Record Sonar. Not every model can record. The file ends in .RSD.</dd></div>
+</dl><p style="font-size:15px;color:#c9dbec;margin-top:10px">Menu names differ between models.</p></div>
+<div><h3>Send these details with it</h3><div class="form"><pre id="details">Unit make and model:
+Software version:
+Transducer model:
+Where it's mounted (transom, hull, trolling motor):
+Transducer depth below the waterline:
+Where the GPS antenna is, compared with the transducer:
+Depth or keel offset set on the unit:
+Frequencies and side range used:
+Water depth and boat speed:
+What the recording should show, and when:
+May a picture from it be shown publicly? (yes / no)</pre>
+<button type="button" class="b gh" id="copy">Copy this list</button></div></div>
+</div>
+<div class="keep-safe"><div><h3>What happens to your recording</h3><p>It's used only to build and test EchoTerrain. It won't be published or passed on, and no picture from it will be shown unless you say yes. Ask at any time and it will be deleted. Please don't attach recordings to a public post or a GitHub issue.</p></div>
+<div><a class="b go" href="mailto:hello@echoterrain.com?subject=Sonar%20recording%20for%20EchoTerrain">Ask for the upload link</a><p style="margin-top:10px">hello@echoterrain.com</p></div></div>
+</div></section>
+
+<style>
+#download{background:var(--amber);color:#1c0d00;padding:clamp(56px,7vw,100px) 0}#download .lead{color:#3a1e00}#download .go{background:#1c0d00;color:#fff;border-color:#1c0d00}#download .gh{color:#1c0d00;border-color:#1c0d00}#download .b[aria-disabled]{cursor:not-allowed}#download a:not(.b){color:#1c0d00}#download :focus-visible{outline-color:#1c0d00}
+#download .soon{margin-top:16px}#download .act{margin:28px 0 12px}#download ol{margin:12px 0 0;padding-left:1.3em}#download li{margin:8px 0}#download .two{align-items:start}
+</style>
+<section id="download"><div class="w two">
+<div><h2>Ready to explore your sonar data?</h2><p class="lead">EchoTerrain is free, open-source software for Windows. Explore recorded sonar data without subscriptions, accounts, or cloud uploads.</p>
+<p class="soon"><b>Version 0.9 beta is in private preview. Downloads aren't available yet.</b> An installer and a portable ZIP are planned, both for Windows 10 and 11.</p>
+<div class="act"><a class="b go" role="link" aria-disabled="true">Installer: coming soon</a><a class="b gh" role="link" aria-disabled="true">Portable ZIP: coming soon</a></div><p>The installer won't need administrator rights.</p></div>
+<div><h3>When you install it, Windows will show a warning</h3><p>The beta won't be code-signed, so Windows won't recognize it.</p><ol><li>Check that the file came from this site or our GitHub page.</li><li>In the warning, select <b>More info</b>.</li><li>Select <b>Run anyway</b>.</li></ol></div>
+</div></section>
+
+<style>
+#questions{padding:clamp(64px,8vw,120px) 0}.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 72px;margin-top:36px}.qa p{color:var(--mist)}@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mist);font-size:15px}footer .w{display:grid;grid-template-columns:auto 1fr;gap:20px 56px}footer .mark{color:#fff;text-decoration:none;align-self:start}footer p{max-width:80ch}footer p+p{margin-top:8px}@media(max-width:700px){footer .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="questions"><div class="w"><h2>Questions</h2><div class="qa">
+<div><h3>Do my fishing spots stay private?</h3><p>Yes. Your recordings and GPS positions stay on your PC, and EchoTerrain never uploads them. If you turn on a background map, the map provider can see which area you're viewing.</p></div>
+<div><h3>Will it change my recordings?</h3><p>No. EchoTerrain only reads your original files. Your notes, measurements, and settings are saved separately in a project.</p></div>
+<div><h3>Can I use it live on the water?</h3><p>No. EchoTerrain doesn't show live sonar. It's for analyzing recordings after a trip.</p></div>
+<div><h3>Is there a Mac or Linux version?</h3><p>Not at this time. EchoTerrain is built and tested for Windows 10 and 11.</p></div>
+<div><h3>Where do I learn how to use it?</h3><p>The full user guide is built into the app. Press Shift+F1 to open it, or save it as a PDF to print.</p></div>
+<div><h3>How do I report a problem?</h3><p>In the app, choose Help, then Copy Diagnostic Info. Paste it into an issue on <a href="https://github.com/EchoTerrain">our GitHub page</a>. The report leaves out your GPS positions.</p></div>
+</div></div></section>
+</main>
+<footer><div class="w"><a class="mark" href="#top"><img src="img/logo.svg" alt="">EchoTerrain</a><div>
+<p>Copyright © 2026 Eric B. Morgan. Open source under the MIT License. Recordings are decoded with <a href="https://github.com/CameronBodine/PINGVerter">PINGVerter</a> by Cameron Bodine.</p>
+<p>Not affiliated with or endorsed by Humminbird, Lowrance or Garmin. Boat artwork created with Microsoft Copilot and Claude.</p>
+<p>This site uses no cookies or tracking.</p></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),BOT=[28.6,28.4,27.9,27.3,26.6,25.5,24.6,24.0,23.6,23.1,22.8,22.5,22.3,22.0,21.9,21.7,21.7,21.6,21.6,21.4,21.6,21.5,21.5,21.7,21.8,21.9,22.0,22.1,22.2,22.4,22.5,22.6,22.6,22.8,22.9,23.0,23.1,23.1,23.2,23.2,23.1,23.1,23.2,23.3,23.2,23.3,23.4,23.3,23.2,23.2,23.1,23.0,23.0,22.9,23.1,23.1,23.2,23.3,23.5,23.6,23.8,23.9,24.0,24.1,24.0,24.0,23.9,23.8,23.6,23.3,22.9,22.6,22.3,22.0,21.8,21.5,21.8,21.3,21.2,21.1,21.1,21.0,20.8,20.7,20.6,20.5,20.5,20.5,20.5,20.5,20.4,20.4,20.4,20.4,20.4,20.5,20.6,20.6,20.7,20.8,21.0,21.2,21.5,21.6,21.8,22.1,22.3,22.6,22.3,22.6,22.8,22.8,22.9,23.0,23.1,23.2,23.1,23.3,23.6,23.6,23.8,24.0,24.1,24.0,23.8,23.8,23.8,23.7,23.8,24.0,24.1,24.1,24.2,24.2,23.9,23.9,23.8,23.7,23.5,23.4,23.2,23.0,22.7,22.4,21.9,21.9,21.8,21.6,21.5,21.3,21.0,20.7,20.5,20.3,20.1,19.8,19.6,19.3,19.0,18.6,18.3,18.2,18.0,17.7,17.6,17.4,17.2,16.9,16.6,16.4,16.2,16.0,15.8,15.6,15.7,15.8,16.0,16.4,17.1,17.9,18.8,19.8,20.6,21.4,22.0,22.3,22.2,21.7,20.9,20.0,18.7,18.1,17.4,16.7,16.1,15.4,14.9,14.4,14.1,14.0],SECS=60,DMAX=35,RMAX=50;
+const PAL={Fishfinder:[[0,5,12,45],[.09,1,104,168],[.18,0,132,206],[.27,49,159,180],[.37,117,186,131],[.46,186,212,82],[.55,233,213,45],[.64,242,171,31],[.73,252,128,17],[.82,255,90,12],[.91,255,57,12],[1,255,25,12]],
+Amber:[[0,0,0,0],[.35,90,40,0],[.7,230,150,20],[1,255,245,200]],Copper:[[0,10,5,0],[.5,160,80,40],[.85,240,170,110],[1,255,235,210]],Ocean:[[0,0,0,20],[.4,0,70,120],[.75,40,190,200],[1,235,255,240]],Thermal:[[0,0,0,0],[.25,60,0,110],[.5,200,30,60],[.75,250,160,0],[1,255,255,220]],Grayscale:[[0,0,0,0],[1,255,255,255]]};
+const lut=n=>{const p=PAL[n],o=new Uint8Array(768);for(let i=0;i<256;i++){const x=i/255;let k=1;while(k<p.length-1&&p[k][0]<x)k++;const a=p[k-1],b=p[k],f=(x-a[0])/(b[0]-a[0]);for(let c=0;c<3;c++)o[i*3+c]=a[c+1]+(b[c+1]-a[c+1])*f}return o};
+let pal='Amber',t=.41,under=null;
+const views=['2d','di','si'].map(id=>({id,c:$('c'+id)}));
+const bottom=x=>{const q=x*(BOT.length-1),i=Math.min(BOT.length-2,q|0);return BOT[i]+(BOT[i+1]-BOT[i])*(q-i)};
+function tint(v){if(!v.g)return;const L=lut(pal),im=v.x.createImageData(v.w,v.h),d=im.data;for(let i=0,j=0;i<v.g.length;i++,j+=4){const k=v.g[i]*3;d[j]=L[k];d[j+1]=L[k+1];d[j+2]=L[k+2];d[j+3]=255}v.x.putImageData(im,0,0)}
+function draw(){for(const v of views){if(!v.g)continue;const c=v.c,r=c.getBoundingClientRect(),z=Math.min(2,devicePixelRatio||1);const W=c.width=Math.max(1,r.width*z|0),H=c.height=Math.max(1,r.height*z|0),x=c.getContext('2d');x.drawImage(v.b,0,0,W,H);const si=v.id=='si';
+if(!si&&$('line').checked){x.strokeStyle='#ff9d00';x.lineWidth=2*z;x.shadowColor='#000';x.shadowBlur=3*z;x.beginPath();for(let i=0;i<=200;i++){const q=i/200;x.lineTo(q*W,bottom(q)/DMAX*H)}x.stroke();x.shadowBlur=0}
+x.strokeStyle='#fff';x.lineWidth=z;x.setLineDash([6*z,4*z]);x.beginPath();si?(x.moveTo(0,(1-t)*H),x.lineTo(W,(1-t)*H)):(x.moveTo(t*W,0),x.lineTo(t*W,H));x.stroke()}
+const s=Math.round(t*SECS);$('rt').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');$('rb').textContent=bottom(t).toFixed(1)+' ft';$('ru').textContent=under||'move over a picture'}
+let queued=0;const soon=()=>{if(!queued)queued=requestAnimationFrame(()=>{queued=0;draw()})};
+const cl=n=>Math.max(0,Math.min(1,n));
+for(const v of views){const go=e=>{const r=v.c.getBoundingClientRect(),x=cl((e.clientX-r.left)/r.width),y=cl((e.clientY-r.top)/r.height);if(v.id=='si'){t=1-y;const R=(x-.5)*2*RMAX;under=Math.abs(R).toFixed(0)+' ft to '+(R<0?'port':'starboard')}else{t=x;under=(y*DMAX).toFixed(1)+' ft deep'}soon()};v.c.addEventListener('pointermove',go);v.c.addEventListener('pointerdown',go);
+v.load=()=>{const name=v.id=='si'&&$('rg').checked?'si-auto':v.id;const im=new Image();im.onload=()=>{if(v.want!==name)return;v.w=im.naturalWidth;v.h=im.naturalHeight;v.b=document.createElement('canvas');v.b.width=v.w;v.b.height=v.h;v.x=v.b.getContext('2d',{willReadFrequently:true});v.x.drawImage(im,0,0);const d=v.x.getImageData(0,0,v.w,v.h).data;v.g=new Uint8Array(v.w*v.h);for(let i=0;i<v.g.length;i++)v.g[i]=d[i*4];tint(v);soon()};v.want=name;im.src='img/'+name+'.webp'};v.load()}
+$('c2d').addEventListener('keydown',e=>{const k={ArrowLeft:-.01,ArrowRight:.01}[e.key];if(k){t=cl(t+k);e.preventDefault();soon()}});
+$('line').addEventListener('change',soon);$('rg').addEventListener('change',()=>views[2].load());
+for(const n in PAL){const b=document.createElement('button');b.type='button';b.className='pal';b.setAttribute('aria-pressed',n==pal);const i=document.createElement('i');i.style.background='linear-gradient(90deg,'+PAL[n].map(p=>`rgb(${p.slice(1)}) ${p[0]*100}%`)+')';b.append(i,n);b.onclick=()=>{pal=n;for(const o of $('pals').querySelectorAll('button'))o.setAttribute('aria-pressed',o==b);views.forEach(tint);soon()};$('pals').append(b)}
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('details').textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('details'));const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Selected. Press Ctrl+C'}setTimeout(()=>b.textContent='Copy this list',3000)});
+const ro=new ResizeObserver(soon);ro.observe($('rig'));
+}
+</script>
+</body>
+</html>
